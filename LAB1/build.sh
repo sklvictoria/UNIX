@@ -35,16 +35,23 @@ if [ -z "$OUTPUT_NAME" ]; then
     exit "$ERR_NO_OUTPUT_TAG"
 fi
 
-BUILD_DIR=$(mktemp -d "${TMPDIR:-/tmp}/build_XXXXXX")
+BUILD_DIR=""       
 
 cleanup() {
-    rm -rf "$BUILD_DIR"
+    cd "$INPUT_DIR" 2>/dev/null || cd /
+    [ -n "$BUILD_DIR" ] && rm -rf "$BUILD_DIR"
 }
+
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 129' HUP
 trap 'exit 131' QUIT
 trap 'exit 143' TERM
+trap 'exit 138' USR1
+trap 'exit 140' USR2
+trap 'exit 141' PIPE
+
+BUILD_DIR=$(mktemp -d "${TMPDIR:-/tmp}/build_XXXXXX")
 
 cp "$INPUT_ABS" "$BUILD_DIR/"
 SRC_BASE="$(basename "$INPUT_FILE")"
