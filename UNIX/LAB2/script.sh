@@ -34,7 +34,6 @@ while [ -z "$STOP" ]; do
     : > "$FILE"
     flock -u 9
 
-    # Запись данных (уже вне блокировки)
     printf '%s %s\n' "$ID" "$N" > "$FILE"
 
     sleep 1
