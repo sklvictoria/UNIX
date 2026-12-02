@@ -17,7 +17,6 @@ exec 9>"$LOCK"
 while [ -z "$STOP" ]; do
     N=$((N + 1))
 
-    # Атомарный блок: поиск имени + создание файла
     flock 9
     i=1
     while :; do
