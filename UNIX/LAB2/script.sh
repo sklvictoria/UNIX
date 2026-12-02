@@ -3,10 +3,11 @@ set -eu
 
 DIR=/shared
 LOCK="$DIR/.lock"
-ID=$(head -c 8 /dev/urandom | od -An -tx1 | tr -d ' \n')
 N=0
 STOP=
 FILE=
+
+ID=$(head -c 8 /dev/urandom | od -An -tx1 | tr -d ' \n')
 
 trap 'STOP=1' TERM INT
 trap '[ -z "$FILE" ] || rm -f "$FILE"' EXIT
@@ -30,6 +31,7 @@ while [ -z "$STOP" ]; do
         [ -e "$DIR/$NAME" ] || break
         i=$((i + 1))
     done
+
     FILE="$DIR/$NAME"
     : > "$FILE"
     flock -u 9
@@ -37,10 +39,9 @@ while [ -z "$STOP" ]; do
     printf '%s %s\n' "$ID" "$N" > "$FILE"
 
     sleep 1
-
     rm -f "$FILE"
     FILE=
-
     [ -z "$STOP" ] || break
     sleep 1
+
 done
